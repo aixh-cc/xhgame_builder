@@ -27,7 +27,7 @@
     "cocos"
   ],
   "scripts": {
-    "clean": "rimraf bin dist tsconfig.tsbuildinfo",
+    "clean": "node -e \"const fs=require('fs');['bin','dist','tsconfig.tsbuildinfo'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\"",
     "build": "npm run clean && rollup -c rollup.config.mjs"
   },
   "author": "aixh-cc",
@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@cocos/creator-types": "^3.8.7",
-    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.1.2",
     "@types/adm-zip": "^0.5.7",
     "@types/lodash": "^4.17.13",
@@ -54,7 +54,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aixh-cc/xhgame_builder.git",
-    "directory": "packages/core"
+    "url": "https://github.com/aixh-cc/xhgame_builder.git"
   }
 }
